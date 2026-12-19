@@ -1,0 +1,9 @@
+# Core / optional Python dependencies.
+# Pin versions after validating them on the target Raspberry Pi OS.
+opencv-contrib-python
+ultralytics
+PyYAML
+numpy
+pyserial
+# Install the GPS, camera, flight-control, and IoT client libraries
+# that match the actual hardware and interfaces used in your build.

@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+config/config.yaml
+*.log
+runs/
+weights/
+*.pt
+*.onnx
+*.engine
+.DS_Store

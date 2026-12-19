@@ -1,0 +1,38 @@
+project:
+  name: "Autonomous UAV Drone"
+  status: "Fully tested - owner reported"
+  controller: "Raspberry Pi"
+
+camera:
+  source: 0
+  width: null
+  height: null
+
+object_detection:
+  enabled: true
+  model_path: "models/your_model.pt"
+  confidence_threshold: 0.5
+
+aruco:
+  enabled: true
+  dictionary: "DICT_4X4_50"
+  marker_id: null  # Set to the marker ID used in your landing pad.
+
+gps:
+  enabled: true
+  port: null       # Set actual serial device, e.g. /dev/serial0
+  baudrate: null   # Set the GPS module's documented baud rate.
+
+flight_control:
+  enabled: false
+  connection_uri: null  # Configure only after confirming actual interface.
+
+iot:
+  enabled: false
+  broker_host: null
+  topic_prefix: "uav/status"
+
+charging:
+  enabled: false
+  dock_interface: null
+  # Implement hardware-specific interlocks and battery protections.

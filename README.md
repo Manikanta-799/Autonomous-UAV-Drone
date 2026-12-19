@@ -1,168 +1,153 @@
-# 🚁 AI-Based Autonomous UAV Drone Using IoT
+# Autonomous UAV Drone Using Raspberry Pi, AI & IoT
 
-An intelligent autonomous Unmanned Aerial Vehicle (UAV) designed to perform automated navigation, real-time surveillance, object detection, precision landing, and smart charging using Artificial Intelligence, Computer Vision, and Internet of Things (IoT).
+An autonomous unmanned aerial vehicle (UAV) project combining Raspberry Pi-based onboard computing, YOLO object detection, ArUco-assisted precision landing, autonomous navigation, obstacle avoidance, GPS tracking, real-time surveillance, IoT monitoring, and an automatic charging/docking concept.
 
-## 🌟 Project Overview
+> **Project status:** Reported as fully tested by the project owner. This repository documents the confirmed feature set. Hardware models, software versions, measured performance, and test evidence should be filled in from the actual build before publication.
 
-The **AI-Based Autonomous UAV Drone** aims to develop an intelligent drone capable of performing surveillance and navigation tasks with minimal human intervention.
+## Overview
 
-The system combines AI-powered object detection, computer vision, IoT-based communication, and autonomous flight control to improve the efficiency and intelligence of drone operations.
+The UAV is designed to perform flight and monitoring tasks with reduced manual intervention. The Raspberry Pi acts as the onboard computing platform for perception and high-level application logic. Camera frames can be processed for object detection and landing-marker recognition, while navigation and telemetry components provide flight-state and location information.
 
-Unlike conventional remotely controlled drones, this project focuses on autonomous decision-making, intelligent navigation, and automated landing.
+The exact flight-control interface, sensors, communications protocol, charging hardware, and software versions are build-specific and must be recorded in the configuration files.
 
-## 🎯 Objectives
+## Confirmed project capabilities
 
-- Develop an autonomous UAV navigation system.
-- Implement real-time object detection using YOLO.
-- Enable precision landing using ArUco markers.
-- Integrate IoT communication for monitoring and control.
-- Develop real-time aerial surveillance capabilities.
-- Explore automatic self-docking and charging mechanisms.
+- **YOLO object detection:** detects configured object classes from camera frames.
+- **ArUco precision landing:** detects a visual marker to support landing alignment.
+- **Autonomous navigation:** follows a configured autonomous navigation workflow.
+- **Real-time surveillance:** captures and processes live camera imagery.
+- **Automatic charging:** supports the project's automatic docking/charging feature.
+- **Obstacle avoidance:** detects obstacles and supports avoidance behavior.
+- **GPS tracking:** obtains and reports UAV location.
+- **IoT monitoring:** provides remote telemetry/status monitoring.
 
-## 🚀 Key Features
+## System architecture
 
-### 1. Autonomous Navigation
-- Intelligent navigation with minimal manual intervention.
-- GPS-based positioning.
-- Computer vision-assisted navigation.
-- Path planning and obstacle avoidance (planned).
+```mermaid
+flowchart TD
+    A[Camera and onboard sensors] --> B[Raspberry Pi]
+    B --> C[YOLO object detection]
+    B --> D[ArUco marker detection]
+    B --> E[Navigation and obstacle logic]
+    F[GPS receiver] --> B
+    E --> G[Flight-control interface]
+    G --> H[UAV propulsion and flight]
+    B --> I[IoT telemetry / monitoring]
+    D --> E
+    H --> J[Landing / docking station]
+    J --> K[Automatic charging system]
+```
 
-### 2. AI-Based Object Detection
-- YOLO-based object detection.
-- Real-time identification of objects.
-- Visual analysis of captured frames.
-- Potential applications in aerial surveillance.
+The diagram is a logical overview, not a wiring diagram. Confirm the actual flight-controller interface and charging safety interlocks in `docs/hardware.md` before using it as an implementation schematic.
 
-### 3. Precision Landing
-- ArUco marker-based landing system.
-- Camera-based marker identification.
-- Position correction for accurate landing.
-
-### 4. IoT Integration
-- Wireless communication.
-- Remote monitoring.
-- Real-time flight information.
-- Telemetry and status updates.
-
-### 5. Automatic Charging
-- Concept of an autonomous docking station.
-- Automatic drone positioning over the charging platform.
-- Self-docking and charging mechanism (planned).
-
-### 6. Real-Time Surveillance
-- Aerial video monitoring.
-- AI-assisted object identification.
-- Real-time visual information processing.
-
-## 🧠 Technologies & Tools
-
-| Technology | Purpose |
-|---|---|
-| Python | Main programming language |
-| YOLO | Object detection |
-| OpenCV | Computer vision |
-| ArUco Markers | Precision landing |
-| GPS | Location tracking |
-| IoT | Communication and monitoring |
-| Computer Vision | Visual navigation |
-| UAV Flight Controller | Flight management |
-
-*Note: The technologies listed represent the proposed project stack. Actual hardware, software versions, and integrations should be updated according to the implemented prototype.*
-
-## 🏗️ System Architecture
-
-The proposed system consists of the following modules:
-
-1. **Input Module:** Collects camera footage, GPS coordinates, and sensor information.
-2. **AI Processing Module:** Processes visual information and detects objects using YOLO.
-3. **Navigation Module:** Determines navigation and positioning information.
-4. **Flight Control Module:** Handles flight commands and UAV movement.
-5. **Landing Module:** Uses ArUco markers for precision landing.
-6. **IoT Communication Module:** Transfers telemetry and monitoring information.
-7. **Charging Module:** Supports the proposed autonomous docking and charging process.
-
-## 🔄 Working Process
-
-1. The drone receives its initial flight instructions.
-2. Navigation information is collected using GPS and onboard sensors.
-3. Camera footage is processed using computer vision.
-4. YOLO identifies objects in the captured frames.
-5. Navigation and flight-control modules process the required movement commands.
-6. The drone approaches its landing location.
-7. ArUco markers assist in identifying and aligning with the landing platform.
-8. The proposed docking system supports automatic charging.
-
-## 📁 Project Structure
+## Repository structure
 
 ```text
 Autonomous-UAV-Drone/
-│
 ├── README.md
-│
-├── docs/
-│   ├── project-overview.md
-│   ├── system-architecture.md
-│   └── methodology.md
-│
+├── requirements.txt
+├── .gitignore
+├── config/
+│   └── config.example.yaml
 ├── src/
+│   ├── main.py
+│   ├── perception/
+│   │   ├── yolo_detector.py
+│   │   └── aruco_landing.py
 │   ├── navigation/
-│   ├── object_detection/
-│   ├── precision_landing/
-│   ├── iot_communication/
-│   └── flight_control/
-│
-├── models/
-│   └── README.md
-│
-├── hardware/
-│   └── components.md
-│
-├── images/
-│
+│   │   ├── navigator.py
+│   │   └── obstacle_avoidance.py
+│   ├── telemetry/
+│   │   ├── gps_tracker.py
+│   │   └── iot_monitor.py
+│   └── charging/
+│       └── docking_manager.py
+├── docs/
+│   ├── project_overview.md
+│   ├── system_architecture.md
+│   ├── hardware.md
+│   ├── software_setup.md
+│   ├── operation_and_safety.md
+│   └── testing.md
 ├── tests/
-│
-└── requirements.txt
+│   └── README.md
+└── assets/
+    └── README.md
 ```
 
-## 🔮 Future Enhancements
+## Getting started
 
-- AI-based obstacle avoidance.
-- Deep learning-based navigation.
-- Autonomous route optimization.
-- Advanced surveillance and tracking.
-- Real-time cloud-based drone monitoring.
-- Fully automated docking and wireless charging.
-- Multi-drone coordination.
+### 1. Requirements
 
-## 🌍 Applications
+- Raspberry Pi (record exact model and OS in `docs/hardware.md`)
+- Camera compatible with the selected Raspberry Pi camera stack
+- UAV airframe, propulsion, power system, and flight-control hardware
+- GPS receiver and any obstacle-detection sensors used in the build
+- Landing marker and compatible docking/charging hardware, if fitted
 
-- Security and surveillance.
-- Smart agriculture.
-- Disaster monitoring.
-- Industrial inspection.
-- Search and rescue support.
-- Smart city monitoring.
+### 2. Clone the repository
 
-## 👨‍💻 Project Information
+```bash
+git clone https://github.com/<your-username>/Autonomous-UAV-Drone.git
+cd Autonomous-UAV-Drone
+```
 
-**Project Name:** AI-Based Autonomous UAV Navigation Using IoT
+### 3. Create a Python environment
 
-**Project Category:** Artificial Intelligence | Internet of Things | Robotics
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+# Windows development machine:
+# .venv\Scripts\activate
+```
 
-**Domain:** Autonomous Systems and Computer Vision
+### 4. Install dependencies
 
-**Programming Language:** Python
+Review `requirements.txt` and install only the packages compatible with your Raspberry Pi OS, camera stack, and model runtime:
 
-## 📌 Project Status
+```bash
+pip install -r requirements.txt
+```
 
-Development and integration of the proposed autonomous UAV functionalities are subject to implementation and testing.
+YOLO model weights are not included. Add your own permitted model file and update the model path in `config/config.example.yaml`.
 
-## 📜 License
+### 5. Configure the system
 
-This project is intended for educational and research purposes. A suitable open-source license can be added when publishing the repository.
+Copy `config/config.example.yaml` to a local configuration file, then enter the actual camera, model, GPS, telemetry, and flight-control settings. Do not commit credentials, private network details, or device secrets.
 
----
+### 6. Run
 
-⭐ If you find this project interesting, consider giving this repository a star!
+The included `src/main.py` is a safe integration scaffold. Hardware adapters are intentionally placeholders until the exact device models and interfaces are configured. Do not connect it to a live aircraft or arm motors based on this scaffold alone.
 
-**Developed as an exploration of AI, IoT, Computer Vision, and Autonomous Drone Technology.**
+```bash
+python -m src.main
+```
+
+## Safety
+
+- Test perception and navigation logic in recorded-data playback or a suitable simulator first.
+- Keep propellers removed during bench testing of electronics and software.
+- Use a controlled test area, an appropriate safety observer, and a manual override.
+- Configure geofencing, failsafe behavior, return/land behavior, and loss-of-link handling in the actual flight-control system.
+- Never treat camera-based obstacle detection as a guaranteed collision-avoidance safety system.
+- Automatic charging must use a properly rated charging circuit, battery-management protections, electrical isolation as appropriate, and verified dock alignment.
+- Follow local UAV rules and permissions.
+
+See [`docs/operation_and_safety.md`](docs/operation_and_safety.md).
+
+## Testing and evidence
+
+The project owner reports that the project is fully tested. Add the actual test date, environment, test cases, measured results, and photos/videos to [`docs/testing.md`](docs/testing.md) so others can reproduce and verify the results.
+
+## Future improvements
+
+- Documented hardware-in-the-loop testing
+- Flight log analysis and telemetry dashboards
+- Model optimization for Raspberry Pi inference
+- Redundant sensing and robust failsafe strategies
+- Reproducible docking and charging validation
+- Automated regression tests using recorded flight data
+
+## License
+
+Choose and add a license before accepting external contributions. Until then, all rights remain with the project owner.
